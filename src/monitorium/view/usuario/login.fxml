@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="monitorium.usuario.controller.LoginController"
+      alignment="CENTER" prefWidth="1280" prefHeight="760"
+      style="-fx-background-color: #F6F8FB; -fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-font-size: 13px;">
+    <padding>
+        <Insets top="32" right="32" bottom="32" left="32"/>
+    </padding>
+
+    <VBox alignment="TOP_CENTER" spacing="18" maxWidth="460"
+          style="-fx-background-color: #FFFFFF; -fx-background-radius: 14; -fx-border-color: #E2E8F0; -fx-border-radius: 14; -fx-border-width: 1;">
+        <padding>
+            <Insets top="30" right="32" bottom="28" left="32"/>
+        </padding>
+
+        <VBox alignment="CENTER" spacing="8">
+            <ImageView fitWidth="84" fitHeight="84" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../assets/coruja-monitorium.jpg"/>
+                </image>
+                <clip>
+                    <Rectangle width="84" height="84" arcWidth="22" arcHeight="22"/>
+                </clip>
+            </ImageView>
+            <Label text="Monitorium"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2B3B5C;"/>
+            <Label text="Monitoria acadêmica e grupos de estudo"
+                   style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+        </VBox>
+
+        <HBox spacing="4" maxWidth="Infinity"
+              style="-fx-background-color: #EEF2F8; -fx-background-radius: 10;">
+            <padding>
+                <Insets top="4" right="4" bottom="4" left="4"/>
+            </padding>
+            <Button fx:id="btnAbaEntrar" text="Entrar" onAction="#aoSelecionarEntrar"
+                    maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                    style="-fx-background-color: #FFFFFF; -fx-text-fill: #2B3B5C; -fx-font-weight: bold; -fx-padding: 9 14 9 14; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            <Button fx:id="btnAbaCadastrar" text="Cadastrar aluno" onAction="#aoSelecionarCadastrar"
+                    maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                    style="-fx-background-color: transparent; -fx-text-fill: #64748B; -fx-font-weight: bold; -fx-padding: 9 14 9 14; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </HBox>
+
+        <VBox fx:id="painelEntrar" spacing="10" maxWidth="Infinity">
+            <Label text="Usuário"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+            <TextField fx:id="txtUsuario" promptText="Seu usuário"
+                       style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 9 12 9 12; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
+            <Label text="Senha"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+            <PasswordField fx:id="txtSenha" promptText="Sua senha" onAction="#aoClicarEntrar"
+                           style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 9 12 9 12; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
+            <Button text="Entrar" onAction="#aoClicarEntrar" maxWidth="Infinity" defaultButton="true"
+                    style="-fx-background-color: #2B3B5C; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-padding: 11 16 11 16; -fx-background-radius: 8; -fx-cursor: hand;">
+                <VBox.margin>
+                    <Insets top="8"/>
+                </VBox.margin>
+            </Button>
+        </VBox>
+
+        <VBox fx:id="painelCadastrar" spacing="8" maxWidth="Infinity" visible="false" managed="false">
+            <Label text="Nome completo"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+            <TextField fx:id="txtCadNome" promptText="Ex.: Arthur Leal"
+                       style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 8 12 8 12; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
+            <Label text="Usuário"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+            <TextField fx:id="txtCadUsuario" promptText="Escolha um usuário"
+                       style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 8 12 8 12; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
+            <Label text="E-mail"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+            <TextField fx:id="txtCadEmail" promptText="voce@exemplo.com"
+                       style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 8 12 8 12; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
+            <Label text="Senha (mínimo 6 caracteres)"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+            <PasswordField fx:id="txtCadSenha" promptText="Crie uma senha"
+                           style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 8 12 8 12; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
+            <Label text="Confirmar senha"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+            <PasswordField fx:id="txtCadConfirmar" promptText="Repita a senha" onAction="#aoClicarCadastrar"
+                           style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 8 12 8 12; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
+            <Button text="Criar conta" onAction="#aoClicarCadastrar" maxWidth="Infinity"
+                    style="-fx-background-color: #2B3B5C; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-padding: 11 16 11 16; -fx-background-radius: 8; -fx-cursor: hand;">
+                <VBox.margin>
+                    <Insets top="8"/>
+                </VBox.margin>
+            </Button>
+        </VBox>
+    </VBox>
+</VBox>

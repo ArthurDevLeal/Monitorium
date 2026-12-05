@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="monitorium.usuario.controller.MonitoresController"
+            prefWidth="1280" prefHeight="760"
+            style="-fx-background-color: #F6F8FB; -fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-font-size: 13px;">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14"
+              style="-fx-background-color: #FFFFFF; -fx-border-color: transparent transparent #E2E8F0 transparent; -fx-border-width: 0 0 1 0;">
+            <padding>
+                <Insets top="16" right="24" bottom="16" left="24"/>
+            </padding>
+            <ImageView fitWidth="38" fitHeight="38" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../assets/coruja-monitorium.jpg"/>
+                </image>
+                <clip>
+                    <Rectangle width="38" height="38" arcWidth="10" arcHeight="10"/>
+                </clip>
+            </ImageView>
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="Monitores"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2B3B5C;"/>
+                <Label text="Cadastre e acompanhe os monitores do sistema"
+                       style="-fx-font-size: 12.5px; -fx-text-fill: #64748B;"/>
+            </VBox>
+            <Button text="Voltar" onAction="#aoClicarVoltar" cancelButton="true"
+                    style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-padding: 8 14 8 14; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane>
+            <padding>
+                <Insets top="20" right="24" bottom="24" left="24"/>
+            </padding>
+            <VBox spacing="16" maxWidth="1200">
+                <VBox spacing="10" VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-color: #E2E8F0; -fx-border-radius: 12; -fx-border-width: 1;">
+                    <padding>
+                        <Insets top="14" right="14" bottom="14" left="14"/>
+                    </padding>
+                    <Label text="MONITORES CADASTRADOS"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #64748B;"/>
+                    <TableView fx:id="tabela" VBox.vgrow="ALWAYS" minHeight="220"
+                               style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;">
+                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                        <columns>
+                            <TableColumn text="Nome">
+                                <cellValueFactory><PropertyValueFactory property="nome"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Usuário">
+                                <cellValueFactory><PropertyValueFactory property="usuario"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="E-mail">
+                                <cellValueFactory><PropertyValueFactory property="email"/></cellValueFactory>
+                            </TableColumn>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="10"
+                      style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-color: #E2E8F0; -fx-border-radius: 12; -fx-border-width: 1;">
+                    <padding>
+                        <Insets top="16" right="16" bottom="16" left="16"/>
+                    </padding>
+                    <Label text="NOVO MONITOR"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #64748B;"/>
+                    <HBox spacing="10">
+                        <TextField fx:id="txtNome" promptText="Nome completo" HBox.hgrow="ALWAYS"
+                                   style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 8 11 8 11; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
+                        <TextField fx:id="txtUsuario" promptText="Usuário" HBox.hgrow="ALWAYS"
+                                   style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 8 11 8 11; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
+                        <TextField fx:id="txtEmail" promptText="E-mail" HBox.hgrow="ALWAYS"
+                                   style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 8 11 8 11; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <PasswordField fx:id="txtSenha" promptText="Senha (mín. 6)" HBox.hgrow="ALWAYS"
+                                       style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 8 11 8 11; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
+                        <PasswordField fx:id="txtConfirmar" promptText="Confirmar senha" HBox.hgrow="ALWAYS"
+                                       onAction="#aoClicarCadastrar"
+                                       style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 8 11 8 11; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
+                        <Button text="Cadastrar monitor" onAction="#aoClicarCadastrar" defaultButton="true" minWidth="160"
+                                style="-fx-background-color: #2B3B5C; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-padding: 9 16 9 16; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

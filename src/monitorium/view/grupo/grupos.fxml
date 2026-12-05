@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="monitorium.grupo.controller.GruposController"
+            prefWidth="1280" prefHeight="760"
+            style="-fx-background-color: #F6F8FB; -fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-font-size: 13px;">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14"
+              style="-fx-background-color: #FFFFFF; -fx-border-color: transparent transparent #E2E8F0 transparent; -fx-border-width: 0 0 1 0;"
+              BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="16" right="24" bottom="16" left="24"/>
+            </padding>
+            <ImageView fitWidth="38" fitHeight="38" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../assets/coruja-monitorium.jpg"/>
+                </image>
+                <clip>
+                    <Rectangle width="38" height="38" arcWidth="10" arcHeight="10"/>
+                </clip>
+            </ImageView>
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="Grupos de estudo"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2B3B5C;"/>
+                <Label text="Converse e compartilhe materiais por disciplina"
+                       style="-fx-font-size: 12.5px; -fx-text-fill: #64748B;"/>
+            </VBox>
+            <Button fx:id="btnVoltar" text="Voltar" onAction="#aoClicarVoltar" cancelButton="true"
+                    style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-padding: 8 14 8 14; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="16" right="20" bottom="16" left="20"/>
+            </padding>
+            <HBox spacing="14" maxWidth="1400">
+                <VBox prefWidth="250" minWidth="210" maxWidth="260" spacing="10"
+                      style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-color: #E2E8F0; -fx-border-radius: 12; -fx-border-width: 1;">
+                    <padding>
+                        <Insets top="14" right="14" bottom="14" left="14"/>
+                    </padding>
+                    <Label text="DISCIPLINAS"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #64748B;"/>
+                    <ListView fx:id="listaDisciplinas" VBox.vgrow="ALWAYS"
+                              style="-fx-background-color: #FFFFFF; -fx-background-insets: 0; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                </VBox>
+
+                <VBox spacing="10" HBox.hgrow="ALWAYS" minWidth="420"
+                      style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-color: #E2E8F0; -fx-border-radius: 12; -fx-border-width: 1;">
+                    <padding>
+                        <Insets top="14" right="14" bottom="14" left="14"/>
+                    </padding>
+                    <Label fx:id="lblCanal" text="Selecione uma disciplina"
+                           style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #2B3B5C;"/>
+                    <ListView fx:id="listaMensagens" VBox.vgrow="ALWAYS"
+                              style="-fx-background-color: #FFFFFF; -fx-background-insets: 0; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8;">
+                        <placeholder>
+                            <Label text="Ainda não há mensagens neste canal."
+                                   style="-fx-text-fill: #64748B;"/>
+                        </placeholder>
+                    </ListView>
+                    <HBox spacing="10" alignment="BOTTOM_CENTER">
+                        <TextArea fx:id="txtMensagem" promptText="Escreva sua mensagem..."
+                                  wrapText="true" prefRowCount="2" HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8;"/>
+                        <Button fx:id="btnEnviarMensagem" contentDisplay="GRAPHIC_ONLY"
+                                onAction="#aoClicarEnviarMensagem" defaultButton="true"
+                                prefWidth="58" minWidth="58" maxWidth="58" prefHeight="58" maxHeight="58"
+                                style="-fx-background-color: #2B3B5C; -fx-background-radius: 10; -fx-cursor: hand;">
+                            <graphic>
+                                <SVGPath content="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4v-2z"
+                                         fill="#FFFFFF"/>
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Enviar mensagem"/>
+                            </tooltip>
+                        </Button>
+                    </HBox>
+                </VBox>
+
+                <VBox prefWidth="270" minWidth="230" maxWidth="280" spacing="10"
+                      style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-color: #E2E8F0; -fx-border-radius: 12; -fx-border-width: 1;">
+                    <padding>
+                        <Insets top="14" right="14" bottom="14" left="14"/>
+                    </padding>
+                    <Label text="MATERIAIS"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #64748B;"/>
+                    <ListView fx:id="listaMateriais" VBox.vgrow="ALWAYS"
+                              style="-fx-background-color: #FFFFFF; -fx-background-insets: 0; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8;">
+                        <placeholder>
+                            <Label text="Nenhum material compartilhado."
+                                   style="-fx-text-fill: #64748B;"/>
+                        </placeholder>
+                    </ListView>
+                    <Button fx:id="btnAbrirMaterial" text="Abrir material" maxWidth="Infinity"
+                            onAction="#aoClicarAbrirMaterial"
+                            style="-fx-background-color: #FFFFFF; -fx-text-fill: #2B3B5C; -fx-font-weight: bold; -fx-padding: 9 14 9 14; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-cursor: hand;"/>
+                    <Button fx:id="btnEnviarMaterial" text="Compartilhar arquivo" maxWidth="Infinity"
+                            onAction="#aoClicarEnviarMaterial"
+                            style="-fx-background-color: #2B3B5C; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-padding: 9 14 9 14; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                </VBox>
+            </HBox>
+        </StackPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" BorderPane.alignment="CENTER"
+              style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0 transparent transparent transparent; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets top="10" right="24" bottom="10" left="24"/>
+            </padding>
+            <Label fx:id="lblStatus" text="Selecione uma disciplina para começar."
+                   style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
