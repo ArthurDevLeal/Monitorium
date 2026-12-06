@@ -7,13 +7,16 @@ import monitorium.comum.excecao.RegraNegocioException;
 import monitorium.comum.sessao.UsuarioLogado;
 import monitorium.comum.util.GerarId;
 import monitorium.monitoria.model.Disciplina;
+import monitorium.monitoria.model.SessaoMonitoria;
 import monitorium.monitoria.repository.DisciplinaCSVRepository;
+import monitorium.monitoria.repository.SessaoCSVRepository;
 import monitorium.usuario.model.Administrador;
 import monitorium.usuario.service.AuthService;
 
 public class DisciplinaService {
 
     private final DisciplinaCSVRepository disciplinaRepository = new DisciplinaCSVRepository();
+    private final SessaoCSVRepository sessaoRepository = new SessaoCSVRepository();
     private final AuthService authService = new AuthService();
 
     public Disciplina criar(String nome, String monitorId) {
@@ -43,12 +46,25 @@ public class DisciplinaService {
         }
     }
 
+    public void alterar(String id, String novoNome, String novoMonitorId) {
+        exigirAdministrador();
+        Disciplina disciplina = buscar(id);
+        validarNome(novoNome, id);
+        validarMonitor(novoMonitorId);
+        List<SessaoMonitoria> sessoesFuturas = sessoesFuturasParaTransferir(id, novoMonitorId);
+
+        disciplina.setNome(novoNome.trim());
+        disciplina.setMonitorId(novoMonitorId);
+        disciplinaRepository.salvar(disciplina);
+        transferirMonitorDasSessoes(sessoesFuturas, novoMonitorId);
+    }
+
     public void alterarNome(String id, String novoNome) {
         exigirAdministrador();
         Disciplina disciplina = buscar(id);
         validarNome(novoNome, id);
 
-        disciplina.setNome(novoNome);
+        disciplina.setNome(novoNome.trim());
         disciplinaRepository.salvar(disciplina);
     }
 
@@ -56,9 +72,11 @@ public class DisciplinaService {
         exigirAdministrador();
         Disciplina disciplina = buscar(id);
         validarMonitor(novoMonitorId);
+        List<SessaoMonitoria> sessoesFuturas = sessoesFuturasParaTransferir(id, novoMonitorId);
 
         disciplina.setMonitorId(novoMonitorId);
         disciplinaRepository.salvar(disciplina);
+        transferirMonitorDasSessoes(sessoesFuturas, novoMonitorId);
     }
 
     public Disciplina buscar(String id) {
@@ -93,6 +111,35 @@ public class DisciplinaService {
         }
         if (authService.buscarMonitor(monitorId) == null) {
             throw new RegraNegocioException("Monitor não encontrado.");
+        }
+    }
+
+    private List<SessaoMonitoria> sessoesFuturasParaTransferir(String disciplinaId, String novoMonitorId) {
+        List<SessaoMonitoria> todas = sessaoRepository.listarTodos();
+        List<SessaoMonitoria> futuras = new ArrayList<>();
+        for (SessaoMonitoria s : todas) {
+            if (s.getDisciplinaId().equals(disciplinaId) && !s.jaComecou() && !s.getMonitorId().equals(novoMonitorId)) {
+                futuras.add(s);
+            }
+        }
+        for (SessaoMonitoria futura : futuras) {
+            for (SessaoMonitoria outra : todas) {
+                if (!outra.getId().equals(futura.getId())
+                        && outra.getMonitorId().equals(novoMonitorId)
+                        && outra.getData().equals(futura.getData())
+                        && outra.getHorario() == futura.getHorario()) {
+                    throw new RegraNegocioException(
+                            "O novo monitor já tem uma sessão agendada em " + futura.getData() + " às " + futura.getHorario() + "h.");
+                }
+            }
+        }
+        return futuras;
+    }
+
+    private void transferirMonitorDasSessoes(List<SessaoMonitoria> sessoes, String novoMonitorId) {
+        for (SessaoMonitoria s : sessoes) {
+            s.setMonitorId(novoMonitorId);
+            sessaoRepository.salvar(s);
         }
     }
 

@@ -89,8 +89,7 @@ public class SalasController {
             return;
         }
         try {
-            salaService.alterarLocalizacao(sala.getId(), txtLocalizacao.getText());
-            salaService.alterarCapacidade(sala.getId(), capacidadeInformada());
+            salaService.alterar(sala.getId(), txtLocalizacao.getText(), capacidadeInformada());
             Mensagens.sucesso("Sala atualizada.");
             limparFormulario();
         } catch (MonitoriumException e) {

@@ -3,6 +3,7 @@ package monitorium.grupo.controller;
 import java.awt.Desktop;
 import java.io.File;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
@@ -145,7 +146,7 @@ public class GruposController {
 
         try {
             listaMensagens.getItems().setAll(grupoService.listarMensagens(disciplinaSelecionada.getId()));
-            listaMateriais.getItems().setAll(grupoService.listarMateriais(disciplinaSelecionada.getId()));
+            atualizarMateriais(grupoService.listarMateriais(disciplinaSelecionada.getId()));
             lblStatus.setText("Atualizado automaticamente a cada 3 segundos.");
 
             if (rolarParaUltimaMensagem && !listaMensagens.getItems().isEmpty()) {
@@ -154,6 +155,38 @@ public class GruposController {
         } catch (MonitoriumException e) {
             lblStatus.setText(e.getMessage());
         }
+    }
+
+    private void atualizarMateriais(List<Material> novos) {
+        List<Material> atuais = listaMateriais.getItems();
+        if (mesmosMateriais(atuais, novos)) {
+            return;
+        }
+        Material selecionado = listaMateriais.getSelectionModel().getSelectedItem();
+        String idSelecionado = selecionado == null ? null : selecionado.getId();
+
+        listaMateriais.getItems().setAll(novos);
+
+        if (idSelecionado != null) {
+            for (Material m : atuais) {
+                if (m.getId().equals(idSelecionado)) {
+                    listaMateriais.getSelectionModel().select(m);
+                    break;
+                }
+            }
+        }
+    }
+
+    private boolean mesmosMateriais(List<Material> atuais, List<Material> novos) {
+        if (atuais.size() != novos.size()) {
+            return false;
+        }
+        for (int i = 0; i < atuais.size(); i++) {
+            if (!atuais.get(i).getId().equals(novos.get(i).getId())) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @FXML

@@ -22,7 +22,7 @@ public class SalaService {
 
     public Sala criar(String nome, String localizacao, int capacidade) {
         exigirAdministrador();
-        validarNome(nome);
+        validarNome(nome, null);
         validarLocalizacao(localizacao);
         validarCapacidade(capacidade);
 
@@ -66,6 +66,17 @@ public class SalaService {
             throw new RegraNegocioException("Sala não encontrada.");
         }
         return sala;
+    }
+
+    public void alterar(String idSala, String novaLocalizacao, int novaCapacidade) {
+        exigirAdministrador();
+        Sala salaAtt = buscar(idSala);
+        validarLocalizacao(novaLocalizacao);
+        validarCapacidade(novaCapacidade);
+
+        salaAtt.setLocalizacao(novaLocalizacao.trim());
+        salaAtt.setCapacidade(novaCapacidade);
+        salaRepo.salvar(salaAtt);
     }
 
     public void alterarLocalizacao(String idSala, String novaLocalizacao) {
@@ -140,9 +151,15 @@ public class SalaService {
         }
     }
 
-    private void validarNome(String nome) {
+    private void validarNome(String nome, String idAtual) {
         if (vazio(nome)) {
             throw new RegraNegocioException("Informe o nome da sala.");
+        }
+        for (Sala s : salaRepo.listarTodos()) {
+            boolean outraSala = !s.getId().equals(idAtual);
+            if (outraSala && s.getNome().equalsIgnoreCase(nome.trim())) {
+                throw new RegraNegocioException("Já existe uma sala com esse nome.");
+            }
         }
     }
 

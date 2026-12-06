@@ -20,6 +20,7 @@ public class InscricaoService {
         SessaoMonitoria sessao = sessaoService.buscarSessao(sessaoId);
         validarSessaoAberta(sessao);
         validarNaoInscrito(aluno, sessao);
+        validarConflitoHorario(aluno, sessao);
         validarVagas(sessao);
 
         Inscricao inscricao = new Inscricao(GerarId.gerarId(), aluno.getId(), sessao.getId());
@@ -83,6 +84,23 @@ public class InscricaoService {
         for (Inscricao i : listarPorSessao(sessao.getId())) {
             if (i.getAlunoId().equals(aluno.getId())) {
                 throw new RegraNegocioException("Você já está inscrito nesta sessão.");
+            }
+        }
+    }
+
+    private void validarConflitoHorario(Aluno aluno, SessaoMonitoria sessao) {
+        for (Inscricao i : listarPorAluno(aluno.getId())) {
+            if (i.getSessaoId().equals(sessao.getId())) {
+                continue;
+            }
+            SessaoMonitoria outra;
+            try {
+                outra = sessaoService.buscarSessao(i.getSessaoId());
+            } catch (RegraNegocioException e) {
+                continue;
+            }
+            if (outra.getData().equals(sessao.getData()) && outra.getHorario() == sessao.getHorario()) {
+                throw new RegraNegocioException("Você já está inscrito em outra sessão nessa data e horário.");
             }
         }
     }

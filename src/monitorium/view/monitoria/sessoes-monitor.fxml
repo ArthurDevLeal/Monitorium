@@ -109,7 +109,7 @@
                                     style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8;"/>
                         <Label text="Hora" minWidth="32"
                                style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
-                        <Spinner fx:id="spHorario" min="7" max="21" initialValue="14" prefWidth="80" minWidth="72"
+                        <Spinner fx:id="spHorario" min="6" max="22" initialValue="14" prefWidth="80" minWidth="72"
                                  style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8;"/>
                         <Label text="Vagas" minWidth="38"
                                style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>

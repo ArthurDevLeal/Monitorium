@@ -11,13 +11,14 @@ import monitorium.monitoria.model.Disciplina;
 import monitorium.monitoria.model.SessaoMonitoria;
 import monitorium.monitoria.repository.SessaoCSVRepository;
 import monitorium.sala.model.Sala;
+import monitorium.sala.service.JanelaDisponibilidadeService;
 import monitorium.sala.service.SalaService;
 import monitorium.usuario.model.Monitor;
 
 public class SessaoService {
 
-    private static final int PRIMEIRO_HORARIO = 7;
-    private static final int ULTIMO_HORARIO = 21;
+    private static final int PRIMEIRO_HORARIO = JanelaDisponibilidadeService.HORA_ABERTURA;
+    private static final int ULTIMO_HORARIO = JanelaDisponibilidadeService.HORA_FECHAMENTO - 1;
 
     private final SessaoCSVRepository sessaoRepository = new SessaoCSVRepository();
     private final DisciplinaService disciplinaService = new DisciplinaService();
@@ -30,6 +31,7 @@ public class SessaoService {
         validarData(data);
         validarHorario(horario);
         validarVagas(vagas, sala);
+        validarConflitoMonitor(monitor.getId(), data.trim(), horario);
         salaService.exigirLivre(sala.getId(), data.trim(), horario);
 
         SessaoMonitoria sessao = new SessaoMonitoria(
@@ -55,6 +57,9 @@ public class SessaoService {
         SessaoMonitoria sessao = buscarSessao(sessaoId);
         if (!sessao.getMonitorId().equals(monitor.getId())) {
             throw new RegraNegocioException("Você só pode atualizar sessões que criou.");
+        }
+        if (!sessao.jaComecou()) {
+            throw new RegraNegocioException("Só é possível registrar presença após o início da sessão.");
         }
         if (totalAlunosPresentes < 0 || totalAlunosPresentes > sessao.getVagas()) {
             throw new RegraNegocioException("O total de alunos presentes deve estar entre 0 e " + sessao.getVagas() + ".");
@@ -115,7 +120,16 @@ public class SessaoService {
 
     private void validarHorario(int horario) {
         if (horario < PRIMEIRO_HORARIO || horario > ULTIMO_HORARIO) {
-            throw new RegraNegocioException("O horário deve ser entre 7h e 21h.");
+            throw new RegraNegocioException(
+                    "O horário deve ser entre " + PRIMEIRO_HORARIO + "h e " + ULTIMO_HORARIO + "h.");
+        }
+    }
+
+    private void validarConflitoMonitor(String monitorId, String data, int horario) {
+        for (SessaoMonitoria s : sessaoRepository.listarTodos()) {
+            if (s.getMonitorId().equals(monitorId) && s.getData().equals(data) && s.getHorario() == horario) {
+                throw new RegraNegocioException("Você já tem outra sessão agendada nessa data e horário.");
+            }
         }
     }
 

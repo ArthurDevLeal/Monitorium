@@ -62,7 +62,7 @@
                    style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
             <PasswordField fx:id="txtSenha" promptText="Sua senha" onAction="#aoClicarEntrar"
                            style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 9 12 9 12; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
-            <Button text="Entrar" onAction="#aoClicarEntrar" maxWidth="Infinity" defaultButton="true"
+            <Button fx:id="btnEntrar" text="Entrar" onAction="#aoClicarEntrar" maxWidth="Infinity" defaultButton="true"
                     style="-fx-background-color: #2B3B5C; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-padding: 11 16 11 16; -fx-background-radius: 8; -fx-cursor: hand;">
                 <VBox.margin>
                     <Insets top="8"/>
@@ -91,7 +91,7 @@
                    style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
             <PasswordField fx:id="txtCadConfirmar" promptText="Repita a senha" onAction="#aoClicarCadastrar"
                            style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 8 12 8 12; -fx-text-fill: #1E293B; -fx-prompt-text-fill: #94A3B8;"/>
-            <Button text="Criar conta" onAction="#aoClicarCadastrar" maxWidth="Infinity"
+            <Button fx:id="btnCadastrar" text="Criar conta" onAction="#aoClicarCadastrar" maxWidth="Infinity" defaultButton="false"
                     style="-fx-background-color: #2B3B5C; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-padding: 11 16 11 16; -fx-background-radius: 8; -fx-cursor: hand;">
                 <VBox.margin>
                     <Insets top="8"/>

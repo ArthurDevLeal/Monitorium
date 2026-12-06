@@ -17,6 +17,8 @@ public class LoginController {
 
     @FXML private Button btnAbaEntrar;
     @FXML private Button btnAbaCadastrar;
+    @FXML private Button btnEntrar;
+    @FXML private Button btnCadastrar;
     @FXML private VBox painelEntrar;
     @FXML private VBox painelCadastrar;
 
@@ -35,6 +37,8 @@ public class LoginController {
         painelEntrar.setManaged(true);
         painelCadastrar.setVisible(false);
         painelCadastrar.setManaged(false);
+        btnEntrar.setDefaultButton(true);
+        btnCadastrar.setDefaultButton(false);
 
         btnAbaEntrar.setStyle("-fx-background-color: #FFFFFF; -fx-text-fill: #2B3B5C; -fx-font-weight: bold; -fx-padding: 9 14 9 14; -fx-background-radius: 8; -fx-cursor: hand;");
         btnAbaCadastrar.setStyle("-fx-background-color: transparent; -fx-text-fill: #64748B; -fx-font-weight: bold; -fx-padding: 9 14 9 14; -fx-background-radius: 8; -fx-cursor: hand;");
@@ -46,6 +50,8 @@ public class LoginController {
         painelEntrar.setManaged(false);
         painelCadastrar.setVisible(true);
         painelCadastrar.setManaged(true);
+        btnEntrar.setDefaultButton(false);
+        btnCadastrar.setDefaultButton(true);
 
         btnAbaEntrar.setStyle("-fx-background-color: transparent; -fx-text-fill: #64748B; -fx-font-weight: bold; -fx-padding: 9 14 9 14; -fx-background-radius: 8; -fx-cursor: hand;");
         btnAbaCadastrar.setStyle("-fx-background-color: #FFFFFF; -fx-text-fill: #2B3B5C; -fx-font-weight: bold; -fx-padding: 9 14 9 14; -fx-background-radius: 8; -fx-cursor: hand;");

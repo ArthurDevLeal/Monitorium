@@ -75,8 +75,7 @@ public class DisciplinasController {
         String nome = txtNome.getText();
         String monitorId = idDoMonitorEscolhido();
         try {
-            disciplinaService.alterarNome(disciplina.getId(), nome);
-            disciplinaService.alterarMonitor(disciplina.getId(), monitorId);
+            disciplinaService.alterar(disciplina.getId(), nome, monitorId);
             Mensagens.sucesso("Disciplina atualizada.");
             limparFormulario();
         } catch (MonitoriumException e) {
